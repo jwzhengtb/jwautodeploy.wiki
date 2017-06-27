@@ -85,7 +85,7 @@ systemctl disable tuned
 
     cp /usr/local/mysql/support-files/my-default.cnf /etc/my.cnf
 
-8. 以4核8G内存虚机为例配置文件见 my.cnf.example
+8. 以4核8G内存虚机为例配置文件见 [my.cnf.example](https://github.com/jwzhengtb/jwautodeploy/wiki/my.cnf.example)
 
 9. 修改执行脚本权限
 
