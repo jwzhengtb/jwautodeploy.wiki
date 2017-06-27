@@ -73,39 +73,39 @@ useradd -g mysql mysql
 6. 编译安装
 make -j4 && make install
 
-9. 复制mysql配置文件
+7. 复制mysql配置文件
 cp /usr/local/mysql/support-files/my-default.cnf /etc/my.cnf
 
-10. 以4核8G内存虚机为例配置文件见my.cnf.example
+8. 以4核8G内存虚机为例配置文件见my.cnf.example
 
 
-7. 修改执行脚本权限
+9. 修改执行脚本权限
 chmod 755 scripts/mysql_install_db
 
-7.1 创建目录
+10. 创建目录
 mkdir /usr/local/mysql/tmp
 chown -R mysql:mysql /usr/local/mysql
 
-8. 执行
+11. 执行
 scripts/mysql_install_db --basedir=/usr/local/mysql --datadir=/usr/local/mysql/data --user=mysql
 
-11. 复制服务脚本到系统
+12. 复制服务脚本到系统
 cp /usr/local/mysql/support-files/mysql.server /etc/init.d/mysqld
 chmod 755 /etc/init.d/mysqld
 chkconfig mysqld on
 
-12. 将mysql PATH添加到profile
+13. 将mysql PATH添加到profile
 echo "export PATH=/usr/local/mysql/bin:$PATH" >> /etc/profile
 source /etc/profile
 
-13. 启动服务
+14. 启动服务
 /etc/init.d/mysqld start
 
-14. 查看服务状态
+15. 查看服务状态
 /etc/init.d/mysqld status
 如出现 SUCCESS! MySQL running 就表明服务已正常启动
 
-15. 修改root登录密码， 这里为123456
+16. 修改root登录密码， 这里为123456
 mysql>use mysql; //选择默认数据库mysql
 mysql>update user set password=password('123456') where user = 'root'; 修改root密码
 mysql>GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' IDENTIFIED BY '123456' WITH GRANT OPTION;
@@ -113,5 +113,5 @@ mysql>GRANT ALL PRIVILEGES ON *.* TO 'root'@'localhost' IDENTIFIED BY '123456' W
 mysql>flush privileges;
 mysql>exit;
 
-16. 关闭服务
+17. 关闭服务
 mysqladmin -uroot -p123456 -hlocalhost --protocol tcp shutdown
