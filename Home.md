@@ -5,7 +5,7 @@
 
 # 基础环境
 
-## [mysql](https://github.com/jwzhengtb/jwautodeploy/wiki/MySQL%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E)
+## [MySQL](https://github.com/jwzhengtb/jwautodeploy/wiki/MySQL%E5%AE%89%E8%A3%85%E8%AF%B4%E6%98%8E)
 
 ## Oracle
 
